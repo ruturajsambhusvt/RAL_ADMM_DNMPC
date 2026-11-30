@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper below."
+title: "ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by Quadrupedal Robots"
+authors: &authors
+  - {family-names: Sambhus, given-names: Ruturaj S.}
+  - {family-names: Mehta, given-names: Kapi Ketan}
+  - {family-names: Zeng, given-names: Yicheng}
+  - {family-names: Akbari Hamed, given-names: Kaveh}
+preferred-citation:
+  type: article
+  title: "ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by Quadrupedal Robots"
+  authors: *authors
+  journal: "IEEE Robotics and Automation Letters"
+  volume: 12
+  issue: 1
+  start: 256
+  end: 263
+  year: 2027
+  doi: 10.1109/LRA.2026.3752374
+url: "https://ruturajsambhusvt.github.io/RAL_ADMM_DNMPC/"

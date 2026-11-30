@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by Quadrupedal Robots</title>
+<meta name="description" content="Project page with paper and video for “ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by Quadrupedal Robots” (Sambhus, Mehta, Zeng, Akbari Hamed, IEEE RA-L 2027).">
+<link rel="canonical" href="https://ruturajsambhusvt.github.io/RAL_ADMM_DNMPC/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by Quadrupedal Robots">
+<meta property="og:description" content="IEEE Robotics and Automation Letters, vol. 12, no. 1, 2027. Paper and video.">
+<meta property="og:url" content="https://ruturajsambhusvt.github.io/RAL_ADMM_DNMPC/">
+<meta property="og:image" content="https://ruturajsambhusvt.github.io/RAL_ADMM_DNMPC/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Google Scholar -->
+<meta name="citation_title" content="ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by Quadrupedal Robots">
+<meta name="citation_author" content="Sambhus, Ruturaj S.">
+<meta name="citation_author" content="Mehta, Kapi Ketan">
+<meta name="citation_author" content="Zeng, Yicheng">
+<meta name="citation_author" content="Akbari Hamed, Kaveh">
+<meta name="citation_publication_date" content="2027/01">
+<meta name="citation_online_date" content="2026/11/11">
+<meta name="citation_journal_title" content="IEEE Robotics and Automation Letters">
+<meta name="citation_volume" content="12">
+<meta name="citation_issue" content="1">
+<meta name="citation_firstpage" content="256">
+<meta name="citation_lastpage" content="263">
+<meta name="citation_doi" content="10.1109/LRA.2026.3752374">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by Quadrupedal Robots",
+ "name": "ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by Quadrupedal Robots",
+ "author": [
+  {"@type": "Person", "name": "Ruturaj S. Sambhus"},
+  {"@type": "Person", "name": "Kapi Ketan Mehta"},
+  {"@type": "Person", "name": "Yicheng Zeng"},
+  {"@type": "Person", "name": "Kaveh Akbari Hamed"}
+ ],
+ "datePublished": "2026-11-11",
+ "isPartOf": {
+  "@type": "PublicationIssue",
+  "issueNumber": "1",
+  "isPartOf": {
+   "@type": "PublicationVolume",
+   "volumeNumber": "12",
+   "isPartOf": {"@type": "Periodical", "name": "IEEE Robotics and Automation Letters"}
+  }
+ },
+ "pageStart": "256",
+ "pageEnd": "263",
+ "url": "https://ruturajsambhusvt.github.io/RAL_ADMM_DNMPC/",
+ "image": "https://ruturajsambhusvt.github.io/RAL_ADMM_DNMPC/assets/img/og.jpg",
+ "sameAs": [
+  "https://doi.org/10.1109/LRA.2026.3752374",
+  "https://arxiv.org/abs/2607.17007"
+ ]
+}
+</script>
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+
+<nav class="bar" aria-label="Page sections">
+  <div class="wrap">
+    <a class="bar-home" href="#top">Distributed NMPC Transport</a>
+    <ul>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#experiments">Experiments</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#cite">Cite</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ───────────── Header ───────────── -->
+<header class="hero wrap">
+  <div class="hero-text">
+    <p class="venue">IEEE Robotics and Automation Letters, vol. 12, no. 1, 2027</p>
+    <h1>ADMM-Based Safety-Critical Distributed NMPC for Cooperative Transportation by <span class="nb">Quadrupedal Robots</span></h1>
+    <p class="authors">
+      <span>Ruturaj S. Sambhus</span>
+      <span>Kapi Ketan Mehta</span>
+      <span>Yicheng Zeng</span>
+      <span>Kaveh Akbari Hamed</span>
+    </p>
+    <p class="affil">Department of Mechanical Engineering, Virginia Tech</p>
+    <div class="links">
+      <a class="btn primary" href="https://doi.org/10.1109/LRA.2026.3752374">Paper (IEEE)</a>
+      <a class="btn" href="https://arxiv.org/abs/2607.17007">arXiv</a>
+      <a class="btn" href="#video">Video</a>
+      <a class="btn soon" href="#code">Code <span class="tag">coming soon</span></a>
+    </div>
+  </div>
+
+  <figure class="hero-fig">
+    <img src="assets/img/hero.jpg" width="1122" height="760" alt="Overhead time-lapse of two Go2 robots joined by a rigid frame with a blue payload basket in the middle, weaving between a cardboard tube and cones.">
+    <figcaption>Two Go2 robots carry a 5 kg payload through the obstacles. Time-lapse from the paper.</figcaption>
+  </figure>
+</header>
+
+<!-- ───────────── Summary ───────────── -->
+<section class="wrap summary" aria-label="Summary">
+  <p class="lede">Each robot runs its own nonlinear MPC and keeps its own copy of the payload trajectory and of every interaction wrench. ADMM makes those copies agree, with two iterations per 60&nbsp;Hz update, while the rigid coupling and the obstacle constraints stay inside every local problem.</p>
+  <details>
+    <summary>Read the abstract</summary>
+    <p>This paper presents a safety-critical distributed nonlinear model predictive control (DNMPC) framework for cooperative payload transportation by teams of quadrupedal robots. The proposed approach models the robotic team and the shared payload as a dynamically coupled networked system with rigid holonomic coupling constraints arising from cooperative transportation. To enable distributed real-time optimization, the centralized finite-horizon optimal control problem is decomposed into parallel local NMPC subproblems coordinated through the alternating direction method of multipliers (ADMM). The resulting distributed framework enforces consensus over both payload-state and interaction-wrench trajectories while explicitly incorporating acceleration-level holonomic coupling constraints within the distributed predictive control formulation. Safety-critical obstacle avoidance constraints for both the robotic agents and payload are enforced using higher-order control barrier functions (HOCBFs). The framework is validated through numerical simulations with teams of two, three, and four quadrupedal robots transporting shared payloads in cluttered environments. Real-time experiments on two- and three-robot teams demonstrate safe and robust transportation under payload uncertainty and external disturbances. Compared with centralized NMPC, the proposed framework achieves up to 23% reduction in average NLP solve time while maintaining comparable closed-loop performance. Ablation studies further demonstrate robustness to communication delays and show that explicit payload-state consensus and holonomic constraints substantially improve payload tracking and distributed coordination over existing wrench-only consensus formulations.</p>
+  </details>
+
+  <dl class="keys">
+    <div><dt>Robots on hardware</dt><dd>2 Go2, or 2 Go2 + 1 A1</dd></div>
+    <div><dt>Robots in simulation</dt><dd>2, 3 and 4 Go2</dd></div>
+    <div><dt>Solve time vs. centralized NMPC</dt><dd>23% lower with 4 robots</dd></div>
+    <div><dt>Payload yaw error vs. wrench-only consensus</dt><dd>about 4× lower</dd></div>
+  </dl>
+
+  <figure class="mass">
+    <figcaption>Payload against the mass of one Go2, drawn to scale. The controller always assumes 5 kg.</figcaption>
+    <dl>
+      <div class="row"><dt>One Go2</dt><dd><span class="seg base" style="--kg:15">Go2 15 kg</span><b>15 kg</b></dd></div>
+      <div class="row"><dt>Nominal payload</dt><dd><span class="seg load" style="--kg:5">5 kg</span><b>33%</b></dd></div>
+      <div class="row"><dt>Unmodeled payload</dt><dd><span class="seg load2" style="--kg:12">12 kg</span><b>80%</b></dd></div>
+    </dl>
+  </figure>
+</section>
+
+<!-- ───────────── Video ───────────── -->
+<section id="video" class="band">
+  <div class="wrap">
+    <h2>Video</h2>
+    <button class="yt" type="button" data-yt="w8hg52T8Luc" data-title="Supplementary video" aria-label="Play the supplementary video">
+      <img src="assets/img/video-poster.jpg" width="1280" height="720" alt="" loading="lazy">
+      <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+    <p class="note">Supplementary video of the paper. <a href="https://youtu.be/w8hg52T8Luc">Watch on YouTube</a>.</p>
+  </div>
+</section>
+
+<!-- ───────────── Experiments ───────────── -->
+<section id="experiments" class="wrap">
+  <h2>Hardware experiments</h2>
+  <p class="sub">The robots and the payload follow reference trajectories at 0.3&nbsp;m/s. Motion capture gives the robot and obstacle positions. Each robot is coupled to the payload rigidly in translation, roll and pitch, and is free to yaw. Clips are cut from the supplementary video and play at twice its speed.</p>
+
+  <h3 class="team">Two Unitree Go2 robots</h3>
+  <div class="grid3 five">
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/two-nominal.jpg" width="548" height="356" src="assets/video/two-nominal.mp4"></video>
+      <figcaption><b>Seven obstacles</b> Carries the nominal 5 kg payload. The payload turns to fit between the obstacles.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/two-heavy.jpg" width="548" height="408" src="assets/video/two-heavy.mp4"></video>
+      <figcaption><b>12 kg and pushes</b> The payload is 12 kg, 80% of a Go2, while the model assumes 5 kg. A bystander pushes the robots.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/two-moving.jpg" width="546" height="408" src="assets/video/two-moving.mp4"></video>
+      <figcaption><b>Moving obstacle</b> An obstacle is moved toward the team during the run.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/narrow.jpg" width="552" height="412" src="assets/video/narrow.mp4"></video>
+      <figcaption><b>Narrow passage</b> The safety margin is cut from 0.6 to 0.45 m to pass between two rows of obstacles.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/set1.jpg" width="518" height="390" src="assets/video/set1.mp4"></video>
+      <figcaption><b>Another layout</b> Angled overhead view, 5 kg payload.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="team">Two Go2 robots and one Unitree A1</h3>
+  <p class="sub">Only two Go2 robots were available, so the third agent is an A1. A star-shaped frame joins the three robots to the payload.</p>
+  <div class="grid3 four">
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/three-nominal.jpg" width="550" height="410" src="assets/video/three-nominal.mp4"></video>
+      <figcaption><b>Six obstacles</b> Carries the nominal 5 kg payload.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/three-push.jpg" width="550" height="410" src="assets/video/three-push.mp4"></video>
+      <figcaption><b>Pushes</b> A bystander pushes the team twice while it carries 5 kg.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/set4.jpg" width="518" height="388" src="assets/video/set4.mp4"></video>
+      <figcaption><b>Between tubes</b> Overhead view of another layout.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/set5.jpg" width="518" height="388" src="assets/video/set5.mp4"></video>
+      <figcaption><b>Another layout</b> Overhead view, 5 kg payload.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── Method ───────────── -->
+<section id="method" class="band">
+  <div class="wrap">
+    <h2>Method</h2>
+    <p class="sub">The team is a star graph with the payload at its center. Every robot and the payload are single rigid bodies. Robot <i>i</i> optimizes its own states and ground reaction forces, plus local copies of the payload trajectory and of all interaction wrenches λ<sup>jL</sup>. Only these shared copies are exchanged.</p>
+
+    <div class="scroll"><img class="fig overview" src="assets/img/overview.jpg" width="2400" height="625" alt="Framework overview. Local state measurements feed local NMPC 1 to n, which pass their solutions to a consensus update for payload state and interaction wrench, then to a dual update that loops back. The high-level DNMPC runs at 60 Hz and sends optimal single-rigid-body trajectories to one nonlinear whole-body controller per robot at 500 Hz." loading="lazy"></div>
+
+    <div class="models">
+      <article>
+        <h3>Local decision variable</h3>
+        <p>Own trajectory, local payload copy, and a copy of every robot's wrench.</p>
+        $$z^{i}=\mathrm{col}\big(x^{i},\,u^{i},\,x^{\mathrm L,i},\,\lambda^{1\mathrm L,i},\dots,\lambda^{n_{\mathcal A}\mathrm L,i}\big)$$
+      </article>
+      <article class="couple">
+        <h3>Rigid coupling</h3>
+        <p>Translation, roll and pitch are locked, yaw is free: five constraints per robot, at the acceleration level.</p>
+        $$\ddot\varphi^{i\mathrm L}_{\mathrm{hol}}\big(x^{i},x^{\mathrm L},u^{i},\lambda^{\mathrm L}\big)=0$$
+      </article>
+      <article>
+        <h3>Obstacle safety</h3>
+        <p>Second-order discrete HOCBF for every robot and the payload, with \(h=\lVert g(x)-o^{\ell}\rVert-d_{\mathrm{safe}}\).</p>
+        $$\begin{aligned}&h_{t+2}-(2-\alpha_1-\alpha_2)\,h_{t+1}\\ &\quad+(1-\alpha_1)(1-\alpha_2)\,h_{t}\ge 0\end{aligned}$$
+      </article>
+    </div>
+
+    <h3>One ADMM iteration</h3>
+    <p>The shared vector \(s^{i}\) stacks robot <i>i</i>'s payload copy and wrench copies, and \(\bar s\) is the consensus. The penalty \(P=\mathrm{blkdiag}(\rho_x I,\rho_\lambda I)\) weights payload state and wrenches separately.</p>
+    <div class="scroll eq">
+      $$\begin{aligned} z^{i}_{r+1}&=\arg\min_{z^{i}\in\mathcal Z^{i}}\; J^{i}(z^{i})+\tfrac12\big\lVert s^{i}-\bar s_{r}+w^{i}_{r}\big\rVert_{P}^{2} &&\text{local NMPCs, in parallel}\\ \bar s_{r+1}&=\frac{1}{n_{\mathcal A}}\sum_{i\in\mathcal A}\big(s^{i}_{r+1}+w^{i}_{r}\big) &&\text{consensus}\\ w^{i}_{r+1}&=w^{i}_{r}+s^{i}_{r+1}-\bar s_{r+1} &&\text{dual update}\end{aligned}$$
+    </div>
+    <p class="note">The local feasible set \(\mathcal Z^{i}\) holds the robot and payload dynamics, the coupling constraint, the HOCBF constraints for robot <i>i</i> and the payload, friction cones, force bounds and the contact schedule. With <i>n</i> robots there are <i>n</i> local problems, not <i>n</i> + 1, because no robot solves a separate payload problem.</p>
+
+    <dl class="specs">
+      <div><dt>DNMPC rate</dt><dd>60 Hz, one thread per local NMPC</dd></div>
+      <div><dt>Horizon</dt><dd>N = 8, T<sub>s</sub> = 16.7 ms</dd></div>
+      <div><dt>ADMM</dt><dd>2 iterations per update, ρ<sub>x</sub> = 10<sup>4</sup>, ρ<sub>λ</sub> = 10<sup>3</sup></dd></div>
+      <div><dt>Solver</dt><dd>CasADi + IPOPT, warm-started</dd></div>
+      <div><dt>Whole-body controllers</dt><dd>500 Hz, one per robot</dd></div>
+      <div><dt>Models</dt><dd>12-state rigid bodies, 6-D wrench per robot</dd></div>
+      <div><dt>HOCBF</dt><dd>(α<sub>1</sub>, α<sub>2</sub>) = (0.4, 0.04), d<sub>safe</sub> = 0.6 m</dd></div>
+      <div><dt>Computer</dt><dd>Offboard Intel i9-14900KF, 64 GB</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ───────────── Results ───────────── -->
+<section id="results" class="wrap">
+  <h2>Results</h2>
+
+  <h3>Solve time against centralized NMPC</h3>
+  <p class="sub">Mean NLP solve time in RaiSim, with one standard deviation. Both versions fit in the 16.7 ms sampling period. With two robots the ADMM overhead outweighs the smaller problems. With three and four robots the distributed version is 9% and 23% faster.</p>
+
+  <div class="solve" id="solve" role="img" aria-label="Bar chart of mean solve time. Two robots: distributed 9.28 ms, centralized 7.62 ms. Three robots: 11.34 and 12.46 ms. Four robots: 11.55 and 15.07 ms. The same numbers are in the table below.">
+    <div class="legend"><span><i class="sw dist"></i>Distributed (ours)</span><span><i class="sw cent"></i>Centralized NMPC</span></div>
+    <div class="plot">
+      <div class="deadline" style="--ms:16.7"><span>16.7 ms period</span></div>
+      <div class="grp"><b>2 robots</b>
+        <div class="sbar dist" style="--ms:9.28;--sd:0.27" tabindex="0" data-tip="Distributed, 2 robots|9.28 ± 0.27 ms|408 decision variables per local NLP"><span>9.28</span></div>
+        <div class="sbar cent" style="--ms:7.62;--sd:0.66" tabindex="0" data-tip="Centralized, 2 robots|7.62 ± 0.66 ms|612 decision variables"><span>7.62</span></div>
+      </div>
+      <div class="grp"><b>3 robots</b>
+        <div class="sbar dist" style="--ms:11.34;--sd:0.97" tabindex="0" data-tip="Distributed, 3 robots|11.34 ± 0.97 ms|456 decision variables per local NLP"><span>11.34</span></div>
+        <div class="sbar cent" style="--ms:12.46;--sd:1.11" tabindex="0" data-tip="Centralized, 3 robots|12.46 ± 1.11 ms|864 decision variables"><span>12.46</span></div>
+      </div>
+      <div class="grp"><b>4 robots</b>
+        <div class="sbar dist" style="--ms:11.55;--sd:0.82" tabindex="0" data-tip="Distributed, 4 robots|11.55 ± 0.82 ms|504 decision variables per local NLP"><span>11.55</span></div>
+        <div class="sbar cent" style="--ms:15.07;--sd:0.95" tabindex="0" data-tip="Centralized, 4 robots|15.07 ± 0.95 ms|1116 decision variables"><span>15.07</span></div>
+      </div>
+      <div class="axis"><span style="--ms:0">0</span><span style="--ms:5">5</span><span style="--ms:10">10</span><span style="--ms:15">15 ms</span></div>
+    </div>
+    <div class="tip" hidden></div>
+  </div>
+
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Robots</th><th class="num">Variables, distributed</th><th class="num">Variables, centralized</th><th class="num">IPOPT iterations</th><th class="num">Distributed (ms)</th><th class="num">Centralized (ms)</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td class="num">408</td><td class="num">612</td><td class="num">6</td><td class="num">9.28 ± 0.27</td><td class="num">7.62 ± 0.66</td></tr>
+      <tr><td>3</td><td class="num">456</td><td class="num">864</td><td class="num">6</td><td class="num">11.34 ± 0.97</td><td class="num">12.46 ± 1.11</td></tr>
+      <tr class="em"><td>4</td><td class="num">504</td><td class="num">1116</td><td class="num">5</td><td class="num">11.55 ± 0.82</td><td class="num">15.07 ± 0.95</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">A local NLP has N(2n<sub>x</sub> + n<sub>u</sub> + n<sub>A</sub>n<sub>λ</sub>) + 2n<sub>x</sub> variables and the centralized one has (n<sub>A</sub> + 1)(N + 1)n<sub>x</sub> + n<sub>A</sub>N(n<sub>u</sub> + n<sub>λ</sub>), so the gap widens with team size.</p>
+
+  <div class="pair even">
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/sim3.jpg" width="890" height="508" src="assets/video/sim3.mp4"></video>
+      <figcaption><b>Three Go2 robots</b> RaiSim, 5 kg payload.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/sim4.jpg" width="890" height="508" src="assets/video/sim4.mp4"></video>
+      <figcaption><b>Four Go2 robots</b> RaiSim, 5 kg payload.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Hardware: safety and consensus</h3>
+  <figure>
+    <img class="fig" src="assets/img/two-agent.webp" width="2000" height="1688" alt="Plots for the two-robot run: velocity and payload yaw, HOCBF safety functions of agent 2, interaction wrenches, ground reaction forces, and RMS payload-position and force residuals." loading="lazy">
+    <figcaption>Two robots, 5 kg payload, seven obstacles: CoM velocity of agent 2 and payload yaw, HOCBF safety functions, optimal interaction wrenches and ground reaction forces, and RMS ADMM residuals for payload position and interaction wrench. The brief excursions below zero, under 4 cm, happen near the edge of the motion-capture volume where pose updates drop out.</figcaption>
+  </figure>
+  <div class="figs2">
+    <figure>
+      <img class="fig" src="assets/img/three-agent.webp" width="2000" height="1110" alt="Plots for the three-robot run: velocity and payload yaw, HOCBF safety functions, and RMS residuals." loading="lazy">
+      <figcaption>Three robots, 5 kg payload, six obstacles.</figcaption>
+    </figure>
+    <figure>
+      <img class="fig" src="assets/img/robustness.webp" width="2000" height="1112" alt="HOCBF safety functions and RMS force residuals with shaded push intervals for the two-robot 12 kg run and the three-robot push run." loading="lazy">
+      <figcaption>Left: two robots with the unmodeled 12 kg payload. Right: three robots under pushes (shaded). Strong pushes can cross the safety boundary briefly, and the controller returns to the safe set.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img class="fig narrow" src="assets/img/trajectories.webp" width="2000" height="1499" alt="Top-down paths of the robots and payload around circular obstacles with dashed safety regions in four experiments." loading="lazy">
+    <figcaption>Robot and payload CoM paths. Gray lines show the rigid links. Left: the two runs above. Right top: moving obstacle. Right bottom: narrow passage with d<sub>safe</sub> = 0.45 m.</figcaption>
+  </figure>
+
+  <h3>Ablations</h3>
+  <figure>
+    <img class="fig" src="assets/img/ablation.webp" width="2000" height="1104" alt="Residuals with and without communication delay, payload yaw error for three consensus settings, and force residuals for 1, 2, 3 and 6 ADMM iterations." loading="lazy">
+    <figcaption>Top: residuals with and without communication delay. Bottom left: payload yaw error for full consensus with coupling constraints and for weakened payload-state consensus. Bottom right: force residuals against the number of ADMM iterations.</figcaption>
+  </figure>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Study</th><th>Setting</th><th class="num">Time-averaged RMS</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">Communication delay and packet loss</td><td>Payload-position residual, no delay / delay</td><td class="num">6.97×10<sup>−5</sup> / 1.87×10<sup>−2</sup> m</td></tr>
+      <tr><td>Force residual, no delay / delay</td><td class="num">7.40×10<sup>−2</sup> / 5.93 N</td></tr>
+      <tr class="em"><td rowspan="2">Payload-state consensus</td><td>ρ<sub>x</sub> = 10<sup>4</sup> with coupling constraints (ours)</td><td class="num">0.116 rad yaw error</td></tr>
+      <tr><td>ρ<sub>x</sub> = 10 or 0, no coupling constraints</td><td class="num">0.481, 0.482 rad</td></tr>
+      <tr><td>ADMM iterations</td><td>Force residual for 1, 2, 3, 6 iterations</td><td class="num">0.0993, 0.0770, 0.0492, 0.0262 N</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">The delay test sends ADMM messages with random delays of up to 20 communication rounds, about ten MPC updates, and drops each message with probability 0.5. Transport stays stable. Weakening payload-state consensus approximates wrench-only ADMM formulations, and the payload yaw error grows about four times. More iterations lower the force residual. Two give enough consensus for stable transport within the real-time budget, so the robots use two.</p>
+
+  <h3>Against a centralized CBF-QP/MPC</h3>
+  <p class="sub">The baseline from <a href="https://doi.org/10.1109/IROS55552.2023.10341987">Kim, Lee and Ames (IROS 2023)</a> filters references with a centralized zero-horizon CBF-QP and tracks them with MPCs that have no CBF constraints. Both controllers face the same 20&nbsp;N lateral push in simulation.</p>
+  <div class="pair even cmp">
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/cmp-ours.jpg" width="482" height="402" src="assets/video/cmp-ours.mp4"></video>
+      <figcaption><b>Distributed NMPC (ours)</b> HOCBF constraints over the whole horizon. Payload yaw RMS error 0.12 rad, no collision.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/cmp-base.jpg" width="476" height="402" src="assets/video/cmp-base.mp4"></video>
+      <figcaption><b>Centralized CBF-QP/MPC</b> Payload yaw RMS error 0.31 rad, and the team collides with an obstacle.</figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <div>
+      <h3>Incompatible references</h3>
+      <p>The references are soft targets. They do not have to satisfy the coupled dynamics, because the NMPC enforces those as hard constraints. Here agent 1 is told 0&nbsp;m/s, agent 2 is told 0.2&nbsp;m/s and the payload is told 0.3&nbsp;m/s. The NMPC moves the whole team at one common feasible velocity instead.</p>
+    </div>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/incompat.jpg" width="496" height="412" src="assets/video/incompat.mp4"></video>
+      <figcaption>RaiSim, two Go2 robots with conflicting velocity references.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── Code ───────────── -->
+<section id="code" class="band">
+  <div class="wrap">
+    <h2>Code</h2>
+    <p>The code is not released yet. This page will link to the repository when it is.</p>
+  </div>
+</section>
+
+<!-- ───────────── Cite ───────────── -->
+<section id="cite" class="wrap">
+  <h2>Cite</h2>
+  <div class="bib">
+    <button class="btn copy" type="button" data-copy="#bibtex">Copy BibTeX</button>
+    <pre id="bibtex"><code>@article{sambhus2027admm,
+  author  = {Sambhus, Ruturaj S. and Mehta, Kapi Ketan and
+             Zeng, Yicheng and Akbari Hamed, Kaveh},
+  title   = {{ADMM}-Based Safety-Critical Distributed {NMPC} for
+             Cooperative Transportation by Quadrupedal Robots},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {12},
+  number  = {1},
+  pages   = {256--263},
+  year    = {2027},
+  doi     = {10.1109/LRA.2026.3752374}
+}</code></pre>
+  </div>
+  <h3>Acknowledgment</h3>
+  <p>The work of R. S. Sambhus and K. Akbari Hamed is supported by the National Science Foundation under Grant 2423725.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/img/arcol.webp" width="480" alt="ARCOL Lab: Agile Robots for Control, Optimization, and Learning" loading="lazy">
+    <img class="vt" src="assets/img/vt.png" width="751" height="142" alt="Virginia Tech" loading="lazy">
+    <p>Figures are from the paper and clips from its supplementary video. © 2026 IEEE for the published article.</p>
+  </div>
+</footer>
+
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="assets/main.js?v=1"></script>
+</body>
+</html>
